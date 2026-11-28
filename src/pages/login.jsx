@@ -102,14 +102,14 @@ export default function LoginPage(){
            
                 <button className="m-5 p-3 w-[90%] h-[50px] rounded-lg border border-accent text-black font-bold">Login with google</button>
            
-                <p className="w-full text-black font-bold text-center">Don't have an account  <Link to="/register" className="text-accent">Register</Link></p>
+                <p className="w-full text-black font-bold text-center">Don't have an account  <Link to="/register" className="text-accent">Signup</Link></p>
            
              </div>
         
         
             </div>
             
-
+ 
 
         </div>
     )

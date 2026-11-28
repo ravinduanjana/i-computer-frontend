@@ -34,7 +34,7 @@ useEffect(
         {
             products === null?<LoadingAnimation/>:<div className="w-full h-full flex items-center justify-center">
 
-                <div className="w-[50%] h-full flex justify-center items-center">
+                <div className="w-[50%] h-full flex justify-center items-center object-contain">
                     <ImageSlideShow images={products.images}/>
                 </div>
 

@@ -4,6 +4,7 @@ import ProductPage from "../pages/productPage"
 import OverView from "./overView";
 import { Cart } from "./cart";
 import Checkout from "./checkout";
+import MyOrdersPage from "./myOrdersPage";
 
 
 export default function HomePage(){
@@ -20,6 +21,7 @@ export default function HomePage(){
                 <Route path="/overview/:productId" element={<OverView/>}/>
                 <Route path="/cart" element={<Cart/>}/>
                 <Route path="/checkout" element={<Checkout/>}/>
+                <Route path="/my-orders" element={<MyOrdersPage />} />
                 <Route path="/*" element={<div>404 Not found</div>}/>
 
             </Routes>

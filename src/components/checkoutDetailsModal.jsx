@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -14,9 +14,34 @@ export default function CheckoutDetailsModal(props){
     const [postalCode, setPostalCode] = useState("");
     const [phone, setPhone] = useState("");
     const navigate = useNavigate();
-    const cart = props.cart;
+
+    
     
 
+    useEffect(
+        ()=>{
+            const token = localStorage.getItem("token")
+            
+            if(token == null){
+                toast.error("Please, login to continue checkout")
+                navigate="/login"
+        }
+            axios.get(import.meta.env.VITE_API_URL + "/users/profile" ,{
+                headers : {
+                    Authorization: `Bearer ${token}`,
+                }
+            }).then (
+                (response)=>{
+                setFirstName(response.data.firstName)
+                setLastName(response.data.lastName)
+                }
+            )
+
+        }  , []
+    )
+        
+    
+    const cart = props.cart;
     async function placeOrder() {
 
         const token = localStorage.getItem("token");

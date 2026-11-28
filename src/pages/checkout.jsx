@@ -1,18 +1,22 @@
-import { useState } from "react"
+import {  useState } from "react"
 import {  getCartTotal } from "../utils/cart"
 import { BiMinus, BiPlus } from "react-icons/bi"
 import getFormattedPrice from "../utils/getFormattedPrice"
-import { useLocation, useNavigate } from "react-router-dom"
+import {  useLocation, useNavigate } from "react-router-dom"
 import CheckoutDetailsModal from "../components/checkoutDetailsModal.jsx";
+
 
 export default function Checkout(){
     const location = useLocation();
     const [cart , setCart] = useState(location.state || [])
+    
     const navigate = useNavigate();
 
     if(location.state == null){
         navigate("/products")
     }
+
+
 
 
     

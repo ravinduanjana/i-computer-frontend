@@ -1,38 +1,49 @@
+
 import { useState } from "react";
 
-export default function ImageSlideShow(props){
-    const images = props.images; 
+export default function ImageSlideShow(props) {
+    const images = props.images;
     const [activeImage, setActiveImage] = useState(0);
-    
-    //getclasses function eka heduwe image eke border eke colour eka chnge wena ekat, active image eke border eke color eka change wena widiyt hdnna.
-    function getClasses(index){
-        if(index===activeImage){
-        return "w-[100px] h-[100px] object-fill rounded-[10px] border-4 border-secondary cursor-pointer"
-    } else {
-        return "w-[100px] h-[100px] object-fill rounded-[10px] border-2 border-accent cursor-pointer"
+
+    // Change the border colour of the active image
+    function getClasses(index) {
+        if (index === activeImage) {
+            return "w-[80px] h-[80px] object-contain rounded-[10px] border-4 border-secondary cursor-pointer";
+        } else {
+            return "w-[80px] h-[80px] object-contain rounded-[10px] border-2 border-accent cursor-pointer";
+        }
     }
-}
 
-    return(
-        <div className="w-[500px] h-[400px] flex flex-col m-2">
-        <img src={images[activeImage]} className="h-[300px] w-full object-cover"/>
+    return (
+        <div className="w-full max-w-[500px] h-[450px] flex flex-col justify-center items-center m-2">
 
-        <div className="w-full h-[100px] flex flex-row justify-center p-4 gap-2">
-            {
-                images.map(
-                    (img , index) => {
-                        return<img 
-                        onClick={
-                            ()=>{
-                                setActiveImage(index)
-                            }
-                        }
-                        key={index} src={img} className={getClasses(index)}/>
-                    }
-                )
-            }
+            {/* Main Product Image */}
+            <div className="w-full h-[350px] flex justify-center items-center p-2">
+                <img
+                    src={images[activeImage]}
+                    alt="Product"
+                    className="w-full h-full object-contain"
+                />
+            </div>
 
+            {/* Thumbnail Images */}
+            <div className="w-full h-[100px] flex flex-row justify-center items-center p-2 gap-2 overflow-x-auto">
+
+                {images.map((img, index) => {
+                    return (
+                        <img
+                            onClick={() => {
+                                setActiveImage(index);
+                            }}
+                            key={index}
+                            src={img}
+                            alt={`Product image ${index + 1}`}
+                            className={getClasses(index)}
+                        />
+                    );
+                })}
+
+            </div>
         </div>
-        </div>
-    )
+    );
 }
