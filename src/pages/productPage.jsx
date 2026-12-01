@@ -30,7 +30,7 @@ useEffect(
     },[loading]
 )
     return(
-        <div className="flex justify-center items-center flex-wrap"> {/* flex wrap mean card wame idan dakunta pirila wedi tika yatata yano */}
+        <div className="flex justify-center items-center flex-wrap bg-primary"> {/* flex wrap mean card wame idan dakunta pirila wedi tika yatata yano */}
             {
                 loading && <LoadingAnimation/>
             }

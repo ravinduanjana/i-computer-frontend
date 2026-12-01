@@ -129,14 +129,9 @@ export default function RegisterPage() {
                     className="w-[250px] sm:w-[350px] md:w-[500px] lg:w-[650px] object-contain"
                 />
 
-                <h1 className="text-4xl md:text-5xl font-bold mt-5 text-accent text-center">
-                    Welcome to i-Computers
-                </h1>
+            
 
-                <p className="text-white text-center mt-3 text-lg">
-                    Create your account and explore our products.
-                </p>
-
+    
             </div>
 
 
@@ -157,9 +152,7 @@ export default function RegisterPage() {
 
                         </div>
 
-                        <h2 className="text-3xl font-bold text-white">
-                            Create Account
-                        </h2>
+                        
 
                         <p className="text-white/80 mt-2">
                             Register to get started
@@ -173,10 +166,7 @@ export default function RegisterPage() {
 
                         <div className="w-full">
 
-                            <label className="text-white text-sm font-semibold">
-                                First Name
-                            </label>
-
+                        
                             <div className="relative mt-2">
 
                                 <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
@@ -188,7 +178,7 @@ export default function RegisterPage() {
                                     placeholder="First name"
                                     autoComplete="given-name"
                                     maxLength={50}
-                                    className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none bg-white/90 text-secondary placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                                    className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none  text-secondary placeholder:text-black/50 focus:ring-2 focus:ring-accent"
                                 />
 
                             </div>
@@ -198,10 +188,7 @@ export default function RegisterPage() {
 
                         <div className="w-full">
 
-                            <label className="text-white text-sm font-semibold">
-                                Last Name
-                            </label>
-
+                          
                             <div className="relative mt-2">
 
                                 <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
@@ -213,7 +200,7 @@ export default function RegisterPage() {
                                     placeholder="Last name"
                                     autoComplete="family-name"
                                     maxLength={50}
-                                    className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none bg-white/90 text-secondary placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                                    className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none text-secondary placeholder:text-black/50 focus:ring-2 focus:ring-accent"
                                 />
 
                             </div>
@@ -226,10 +213,7 @@ export default function RegisterPage() {
                     {/* EMAIL */}
                     <div className="mt-4">
 
-                        <label className="text-white text-sm font-semibold">
-                            Email Address
-                        </label>
-
+                        
                         <div className="relative mt-2">
 
                             <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
@@ -240,7 +224,7 @@ export default function RegisterPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 autoComplete="email"
-                                className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none bg-white/90 text-secondary placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                                className="w-full h-[48px] pl-10 pr-3 rounded-lg border border-secondary outline-none text-secondary placeholder:text-black/50 focus:ring-2 focus:ring-accent"
                             />
 
                         </div>
@@ -251,9 +235,7 @@ export default function RegisterPage() {
                     {/* PASSWORD */}
                     <div className="mt-4">
 
-                        <label className="text-white text-sm font-semibold">
-                            Password
-                        </label>
+                       
 
                         <div className="relative mt-2">
 
@@ -265,7 +247,7 @@ export default function RegisterPage() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Create a password"
                                 autoComplete="new-password"
-                                className="w-full h-[48px] pl-10 pr-12 rounded-lg border border-secondary outline-none bg-white/90 text-secondary placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                                className="w-full h-[48px] pl-10 pr-12 rounded-lg border border-secondary outline-none text-secondary placeholder:text-black/50 focus:ring-2 focus:ring-accent"
                             />
 
                             <button
@@ -291,9 +273,7 @@ export default function RegisterPage() {
                     {/* CONFIRM PASSWORD */}
                     <div className="mt-4">
 
-                        <label className="text-white text-sm font-semibold">
-                            Confirm Password
-                        </label>
+                       
 
                         <div className="relative mt-2">
 
@@ -305,7 +285,7 @@ export default function RegisterPage() {
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 placeholder="Confirm your password"
                                 autoComplete="new-password"
-                                className="w-full h-[48px] pl-10 pr-12 rounded-lg border border-secondary outline-none bg-white/90 text-secondary placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                                className="w-full h-[48px] pl-10 pr-12 rounded-lg border border-secondary outline-none  text-secondary placeholder:text-black/50 focus:ring-2 focus:ring-accent"
                             />
 
                             <button

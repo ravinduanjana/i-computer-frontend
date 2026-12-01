@@ -73,7 +73,7 @@ import { Link } from "react-router-dom";
                             }
                         } 
                         
-                        className="bg-transparent text-white ">
+                        className="bg-transparent text-black font-semibold cursor-pointer ">
                             <option value ="me" className="bg-accent p-2">{user.firstName}</option>
                             <option value="orders" className="bg-accent p-2">My orders</option>
                             <option value="settings" className="bg-accent p-2">Settings</option>

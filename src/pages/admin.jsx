@@ -5,8 +5,8 @@ import { LuUsers } from "react-icons/lu";
 import AdminProductsPage from "./admin/adminProductsPage";
 import AdminAddProductsPage from "./admin/adminAddProductsPages";
 import AdminUpdateProductsPage from "./admin/adminUpdateProductsPage";
-import ProductPage from "./productPage";
 import AdminOrdersPage from "./admin/adminOrdersPage";
+
 
 
 
@@ -18,11 +18,14 @@ export default function AdminPage(){
 
 
             <div className="h-full w-[200px] flex flex-col bg-accent ">
-                <h2 className="text-xl font-bold p-5 border-b-4 hover:bg-white hover:text-accent">Admin panel</h2>
+                <h2 className="text-xl font-bold p-5 border-b-4 ">Admin panel</h2>
                 <Link to="/admin" className="flex w-[300px] p-[10px] gap-3 items-center mb-0.5 hover:bg-white hover:text-accent "> <GoListUnordered className="text-black-600 text-[25px] "/> Orders</Link>   {/* <GoListUnordered = oya kellen wenne react icon site eken copy krn apu import code eka uda paste krla impot krgena eka methanta component ekak widiyta liygena e icon eka methnt dgnna puluwan, me icon wla size color maru krnne text wala maru krna widiytmai,  */}
                 <Link to="/admin/products" className="flex w-[300px] p-[10px] gap-3 items-center mb-0.5 hover:bg-white hover:text-accent">  <MdOutlineInventory2 className="text-black-600 text-[25px]"/>  Products</Link>  {/* gap = eka div ekeka thiyena components 2ka ekinekata thiygnna dura */}
                 <Link to ="/admin/users" className="flex w-[300px] p-[10px] gap-3 items-center mb-0.5 hover:bg-white hover:text-accent"> <LuUsers className="text-black-600 text-[25px]"/> Users</Link>
-                <Link to ="/" className="flex w-[300px] p-[10px] gap-3 items-center mb-0.5 hover:bg-white hover:text-accent"> <LuUsers className="text-black-600 text-[25px]"/> update</Link>
+                <Link to ="/" className="flex w-[300px] p-[10px] gap-3 items-center mb-0.5 hover:bg-white hover:text-accent"> <LuUsers className="text-black-600 text-[25px]"/> customer login</Link>
+                
+
+                
             </div>
 
 
@@ -35,6 +38,10 @@ export default function AdminPage(){
                     <Route path="/users" element={<h1>users page</h1>}/>
                     <Route path="/add-product" element={<AdminAddProductsPage/>}/>
                     <Route path="/update-product" element={<AdminUpdateProductsPage/>}/> 
+                    
+                
+                    
+
                     
                 </Routes>
             </div>

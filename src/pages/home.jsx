@@ -5,6 +5,8 @@ import OverView from "./overView";
 import { Cart } from "./cart";
 import Checkout from "./checkout";
 import MyOrdersPage from "./myOrdersPage";
+import SettingsPage from "./settings";
+import AboutPage from "./aboutPage";
 
 
 export default function HomePage(){
@@ -15,13 +17,14 @@ export default function HomePage(){
             <Header/>
             <Routes>
                 <Route path="/" element={<div>Home Page Content</div>}/>
-                <Route path="/about" element={<div>About Page Content</div>}/>
+                <Route path="/about" element={<div><AboutPage/></div>}/>
                 <Route path="/contact" element={<div>Contact Page Content</div>}/>
                 <Route path="/product" element={<ProductPage/>}/>
                 <Route path="/overview/:productId" element={<OverView/>}/>
                 <Route path="/cart" element={<Cart/>}/>
                 <Route path="/checkout" element={<Checkout/>}/>
                 <Route path="/my-orders" element={<MyOrdersPage />} />
+                <Route path="/settings" element={<SettingsPage />} /> 
                 <Route path="/*" element={<div>404 Not found</div>}/>
 
             </Routes>

@@ -59,15 +59,17 @@ export default function LoginPage(){
     return(
         <div className="w-full h-full bg-[url('/R.jpg')] bg-cover bg-no-repeat bg-center flex "> {/* public wala thiyena image ekak dgnna widiya , bg-cover eken image eka ganata set weno screen ekta, bg-cover dala ehema nounoth bg-center gahnna, no-repeat kiuwe web page eka pahlta loku weddi bg-image eka repeat wena eka nawthanna */}
            
-            <div className="w-[50%] h-full flex justify-center items-center flex-col">
+            <div className="w-[50%] h-full lg:flex hidden justify-center items-center flex-col">
                 <img src="logo.png" className="w-[800px] object-cover "/>
-                <h1 className="text-4xl font-bold mt-5 text-acc">Ra</h1>
+                <h1 className="text-4xl font-semibold mt-5 text-black">Welcome to i computers</h1>
             </div>
            
-            <div className="w-[50%] h-full flex justify-center items-center">
+            <div className="w-full lg:w-[50%] h-full flex justify-center items-center">
            
                 <div className="w-[450px] h-[600px] backdrop-blur-sm shadow-2xs rounded-3xl flex flex-col justify-center"> {/* backdrop-blur-sm oken wenne me div eka blur wena eka loku div ekt bg imge ekak dlanm witrai blur wena eka penne. shado eken hewanellak eno wateta onama deka kon raun kranne rounded walin */}
-                
+                 
+                 <img src="logo.png" className="w-[800px] object-cover lg:hidden "/>
+            
                 <input type="email" placeholder="email" 
                 onChange={// e kiuwe event user krna event e mail eka type kirima 
                     (e)=>{
@@ -102,7 +104,7 @@ export default function LoginPage(){
            
                 <button className="m-5 p-3 w-[90%] h-[50px] rounded-lg border border-accent text-black font-bold">Login with google</button>
            
-                <p className="w-full text-black font-bold text-center">Don't have an account  <Link to="/register" className="text-accent">Signup</Link></p>
+                <p className="w-full text-black font-bold text-center">Don't have an account  <Link to="/register" className="text-accent">Sign-up</Link></p>
            
              </div>
         

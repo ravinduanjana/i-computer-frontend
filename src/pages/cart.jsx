@@ -13,21 +13,21 @@ export function Cart(){
                 cart.map(
                     (cartItem , index)=>{
                         return(
-                            <div key={index} className="w-[600px] h-[150px] bg-white flex flex-row rounded-lg shadow overflow-hidden">
+                            <div key={index} className=" w-full lg:w-[600px] lg:h-[150px] bg-white flex flex-row rounded-lg shadow overflow-hidden items-center">
                                 <img className="h-[150px] aspect-square object-cover" src = {cartItem.products.image} alt={cartItem.name}/>
                                 <div className="h-full w-[270px] p-4 flex flex-col overflow-hidden justify-between">
                                     <p className="text-xs text-gray-500">{cartItem.products.productId}</p>
                                     <h1 className="text-xl font-bold">{cartItem.products.name}</h1>
-                                    <div className="w-[210px] h-[50px] border border-accent rounded-full overflow-hidden flex">
+                                    <div className="lg:w-[210px] h-[50px] border border-accent rounded-full overflow-hidden flex justify-center">
                                     <button onClick={
                                         ()=>{
                                             addToCart(cartItem.products , -1)
                                             setCart(GetCart())
                                         }
-                                    } className="w-[70px] h-full flex justify-center items-center border-r text-2xl font-bold text-gray-700 hover:bg-accent">
+                                    } className="lg:w-[70px] h-full flex justify-center items-center border-r text-2xl font-bold text-gray-700 hover:bg-accent">
                                         <BiMinus/>
                                     </button>
-                                    <span className="w-[70px] h-full flex justify-center items-center text-lg font-bold text-gray-700">
+                                    <span className="lg:w-[70px] w-[70px] h-full flex justify-center items-center text-lg font-bold text-gray-700">
                                         {cartItem.qty}
                                     </span>
                                     <button onClick={
@@ -35,7 +35,7 @@ export function Cart(){
                                             addToCart(cartItem.products , +1)
                                             setCart(GetCart()) //adu wena eka display krno qty ekee
                                         }
-                                    } className="w-[70px] h-full flex justify-center items-center border-l text-2xl font-bold text-gray-700 hover:bg-accent">
+                                    } className="lg:w-[70px] h-full flex justify-center items-center border-l text-2xl font-bold text-gray-700 hover:bg-accent">
                                         <BiPlus/>
                                     </button>
                                     
@@ -58,7 +58,7 @@ export function Cart(){
                         )
                     })
             }
-            <div className="bg-white w-[600px] h-[40px] sticky bottom-0 rounded-xl shadow flex items-center">
+            <div className="bg-white lg:w-[600px] w-full h-[40px] sticky bottom-0 rounded-xl shadow flex items-center">
                 <Link state={cart} to="/checkout"  className="bg-blue-500 font-bold text-secondary px-4 py-1 rounded ml-3 hover:bg-accent/80 hover:text-white">Checkout</Link>
                  <span className="text-lg font-bold text-secondary absolute right-5 border-b-4 border-double">{getFormattedPrice(getCartTotal(cart))}</span>
                

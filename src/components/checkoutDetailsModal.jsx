@@ -107,7 +107,7 @@ return;
             {/* isVisible&& kiuwe isvisible true nm witrak me div eka pennanna kiyala */}
             {isVisible&&<div className="w-full h-full bg-black/50 fixed z-50 top-0 left-0 flex justify-center items-center">
 
-            <div className="w-[400px] h-auto bg-white rounded-lg p-5 relative">
+            <div className="w-[400px] h-auto bg-primary rounded-lg p-5 relative">
 
                 <button onClick={()=>{setIsVisible(false)}} className="w-[35px] h-[35px] font-bold bg-accent/30 rounded-2xl text-2xl text-red-600 absolute right-2 top-2 hover:bg-accent ">
                         X

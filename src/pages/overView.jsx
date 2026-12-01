@@ -30,17 +30,30 @@ useEffect(
 
    return(
 
-        <div className="w-full h-[calc(100vh-100px)] flex items-center justify-center ">
+        <div className="w-full lg:h-[calc(100vh-100px)] flex items-center justify-center ">
         {
-            products === null?<LoadingAnimation/>:<div className="w-full h-full flex items-center justify-center">
+            products === null?<LoadingAnimation/>:<div className="w-full flex flex-col lg:flex-row items-center justify-center  bg-primary">
+                <h1 className="text-3xl font-bold mb-4 p-4 lg:hidden">{products.name}
 
-                <div className="w-[50%] h-full flex justify-center items-center object-contain">
+                        {
+                            products.AltName.map(
+                                (AltName , index)=>{
+                                    return(
+                                        <span key={index} className="text-gray-400 font-medium"> | {AltName}</span>
+                                    )
+                                }
+
+                            )
+                        }
+                    </h1>
+
+                <div className="w-full p-4 lg:p-0 lg:w-[50%] lg:h-full flex justify-center items-center object-contain">
                     <ImageSlideShow images={products.images}/>
                 </div>
 
 
-                <div className="w-[50%] h-full p-5 flex justify-center flex-col">
-                    <h1 className="text-3xl font-bold mb-4">{products.name}
+                <div className="lg:w-[50%] h-full p-5 flex justify-center flex-col">
+                    <h1 className="text-3xl font-bold mb-4 hidden lg:block">{products.name}
 
                         {
                             products.AltName.map(
