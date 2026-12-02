@@ -1,3 +1,4 @@
+import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -7,7 +8,30 @@ export default function LoginPage(){
     const [email, setEmail] = useState (""); // me line eka gehuwe user gahana email eka wenas wena enm static value ekak nisa hooks use kra(suestate) ekta adlawa onChange kiyla e mail input eke wenas krno. wenne user gahana e mail eka copyak arn eka backend ekt geniynnata.
     const [password, setPassword] = useState ("");// ehath  e mail eke wena process ekamai
     const navigate = useNavigate(); //me hook eke eka page ekakata ekak gehuwm ati ona page ekakat navigate wenna puluwan.
+    const googleLogin = useGoogleLogin(
+        {
+            onSuccess : (response)=>{
+                axios.post(import.meta.env.VITE_API_URL + "/users/google-login", {token : response.access_token}).then(
+                    (response)=>{
+                        toast.success("Login successfull")
+                        localStorage.setItem("token" , response.data.token)
+                        if(response.data.role == "admin"){
+                            navigate("/admin/")
 
+                            }else {
+                                navigate("/")
+                            }
+                        
+                    }).catch(
+                        (err)=>{
+                            toast.error(err?.response?.data?.message || "google login failed. Please try again")
+                        })
+            },
+            onError : (error)=>{
+            toast.error("Google login failed. Please try again.")
+            }
+        }
+    )
         
       /*  
       mema comment krala thiyena code tiken wena wedema pahala asyc function ekenuth krnna puluwan.
@@ -61,7 +85,7 @@ export default function LoginPage(){
            
             <div className="w-[50%] h-full lg:flex hidden justify-center items-center flex-col">
                 <img src="logo.png" className="w-[800px] object-cover "/>
-                <h1 className="text-4xl font-semibold mt-5 text-black">Welcome to i computers</h1>
+    
             </div>
            
             <div className="w-full lg:w-[50%] h-full flex justify-center items-center">
@@ -98,13 +122,13 @@ export default function LoginPage(){
            
            
            
-                <p className="w-full text-right pr-5">Frogot password?<Link to="/frogot-passwod" className="text-accent font-bold">Reset</Link></p>
+                <p className="w-full text-right pr-5">Frogot password?<Link to="/frogot-passwod" className="text-black font-bold hover:text-white"> Reset</Link></p>
            
                 <button onClick={login} className="m-5 p-3 w-[90%] h-[50px] rounded-lg bg-accent text-white font-bold  hover:bg-blue-500">Login</button>
            
-                <button className="m-5 p-3 w-[90%] h-[50px] rounded-lg border border-accent text-black font-bold">Login with google</button>
+                <button onClick={googleLogin} className="m-5 p-3 w-[90%] h-[50px] rounded-lg border border-accent text-black font-bold cursor-pointer  hover:bg-blue-500">Login with google</button>
            
-                <p className="w-full text-black font-bold text-center">Don't have an account  <Link to="/register" className="text-accent">Sign-up</Link></p>
+                <p className="w-full font-bold text-center">Don't have an account  <Link to="/register" className="text-black hover:text-white">Sign-up</Link></p>
            
              </div>
         

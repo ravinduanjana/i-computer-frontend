@@ -171,6 +171,7 @@ export default function SettingsPage() {
             setFile(null);
 
             toast.success("Profile updated successfully");
+            window.location.reload();
 
         } catch (error) {
 
@@ -492,7 +493,7 @@ export default function SettingsPage() {
                                                                         className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
                                                                     >
                                                                         <FiX size={15} />
-                                                                        Remove Picture
+                                                                        Remove Image
                                                                     </button>
 
                                                                 )}

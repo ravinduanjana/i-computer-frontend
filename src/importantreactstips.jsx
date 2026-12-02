@@ -255,7 +255,7 @@ cart eka hdaddi cart eke data array ekak wage thiyena nisa eka string krnna ona,
 
 h-[150px] aspect-square = usta hriyana widiyta palala hdgnno samachthursryak image wlat use krnna
 
-
+refererrPolicy ="no-referrer" img ekakata oka dunnama google login weddi google account eke thiyena image eka pennano.
 
 
 

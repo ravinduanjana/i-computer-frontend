@@ -92,7 +92,7 @@ useEffect(
 
                     <div className="w-full h-[100px] flex justify-start items-center text-white font-bold text-xl">
 
-                        <button className="px-4 py-2 bg-green-400 text-black rounded hover:bg-green-500 cursor-pointer hover:text-white m-4 " onClick={
+                        <button className="px-4 py-2 bg-blue-400 text-black rounded hover:bg-blue-500 cursor-pointer hover:text-white m-4 " onClick={
                             ()=>{
                                 addToCart(products , 1)
                                 toast.success(products.name + " product added to cart")

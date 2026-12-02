@@ -13,8 +13,8 @@ export default function Header() {
         `relative px-3 py-2 text-[15px] font-semibold transition-all duration-200
         ${
             isActive
-                ? "text-sky-600"
-                : "text-slate-700 hover:text-black"
+                ? "text-black"
+                : "text-black hover:text-white"
         }
         after:absolute after:bottom-0 after:left-3 after:h-[2px]
         after:bg-black after:transition-all after:duration-300
@@ -46,16 +46,16 @@ export default function Header() {
                     <img
                         src="/logo.png"
                         alt="i-Computers Logo"
-                        className="h-[58px] w-[58px] object-contain"
+                        className="h-[100px] w-[100px] text-white object-contain"
                     />
 
                     <div className="flex flex-col">
 
-                        <h1 className="text-xl font-extrabold tracking-tight text-slate-800 sm:text-2xl">
-                            i<span className="text-black">Computers</span>
+                        <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                            i-<span className="text-black">Computers</span>
                         </h1>
 
-                        <p className="text-[10px] font-semibold uppercase tracking-[2px] text-slate-400">
+                        <p className="text-[10px] font-semibold uppercase tracking-[2px] text-shadow-black">
                             Technology Store
                         </p>
 

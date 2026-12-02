@@ -51,6 +51,7 @@ import { Link } from "react-router-dom";
                                 e.currentTarget.src = "/images/default-profile.png";
                             }}
                             className="w-full h-full object-cover"
+                            referrerPolicy="no-referrer"
                         />
                         
 
