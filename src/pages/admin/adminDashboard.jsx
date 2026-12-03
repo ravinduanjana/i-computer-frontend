@@ -9,20 +9,16 @@ import {
     FiPackage,
     FiTrendingUp,
     FiRefreshCw,
-    FiArrowUpRight,
     FiBarChart2,
     FiArrowRight,
     FiMenu,
     FiX,
     FiHome,
-    FiActivity,
     FiLayers,
     FiClock
 } from "react-icons/fi";
 
-
 const API_URL = import.meta.env.VITE_API_URL;
-
 
 // -------------------- HELPERS --------------------
 
@@ -34,25 +30,25 @@ const formatCurrency = (amount) => {
     }).format(Number(amount) || 0);
 };
 
-
 const formatNumber = (number) => {
     return new Intl.NumberFormat("en-LK").format(
         Number(number) || 0
     );
 };
 
-
 const normalizeStatus = (status) => {
     return String(status || "pending").trim().toLowerCase();
 };
 
+const isRevenueOrder = (order) => {
+    const status = normalizeStatus(order.status);
+    return status === "completed" || status === "delivered";
+};
 
 const getOrderDate = (order) => {
     const date = new Date(order.date);
-
     return Number.isNaN(date.getTime()) ? null : date;
 };
-
 
 const getLocalDateKey = (date) => {
     const year = date.getFullYear();
@@ -62,23 +58,19 @@ const getLocalDateKey = (date) => {
     return `${year}-${month}-${day}`;
 };
 
-
 const getLocalMonthKey = (date) => {
     return `${date.getFullYear()}-${String(
         date.getMonth() + 1
     ).padStart(2, "0")}`;
 };
 
-
 const getQuantity = (item) => {
     return Math.max(0, Number(item.qty) || 0);
 };
 
-
 const getPrice = (item) => {
     return Math.max(0, Number(item.price) || 0);
 };
-
 
 // -------------------- DASHBOARD --------------------
 
@@ -96,7 +88,6 @@ export default function AdminDashboard() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const token = localStorage.getItem("token");
-
 
     // -------------------- FETCH DATA --------------------
 
@@ -119,20 +110,15 @@ export default function AdminDashboard() {
                     Authorization: `Bearer ${token}`
                 };
 
-
-                // Fetch products
                 const productPromise = axios.get(
                     `${API_URL}/products`,
                     { headers }
                 );
 
-
-                // Fetch first order page
                 const firstResponse = await axios.get(
                     `${API_URL}/orders/100/1`,
                     { headers }
                 );
-
 
                 const firstData = firstResponse.data;
 
@@ -145,8 +131,6 @@ export default function AdminDashboard() {
                     Number(firstData.totalPages) || 1
                 );
 
-
-                // Fetch remaining pages
                 const orderPromises = [];
 
                 for (let page = 2; page <= totalPages; page++) {
@@ -160,20 +144,17 @@ export default function AdminDashboard() {
 
                 }
 
-
                 const [productResponse, ...remainingResponses] =
                     await Promise.all([
                         productPromise,
                         ...orderPromises
                     ]);
 
-
                 const productData = productResponse.data;
 
                 const allProducts = Array.isArray(productData)
                     ? productData
                     : productData.products || [];
-
 
                 const allOrders = [
                     ...firstOrders,
@@ -188,12 +169,9 @@ export default function AdminDashboard() {
                     })
                 ];
 
-
                 if (!cancelled) {
-
                     setProducts(allProducts);
                     setOrders(allOrders);
-
                 }
 
             } catch (err) {
@@ -201,13 +179,11 @@ export default function AdminDashboard() {
                 console.error("Dashboard error:", err);
 
                 if (!cancelled) {
-
                     setError(
                         err.response?.data?.message ||
                         err.message ||
                         "Unable to load dashboard data."
                     );
-
                 }
 
             } finally {
@@ -220,9 +196,7 @@ export default function AdminDashboard() {
 
         };
 
-
         fetchDashboardData();
-
 
         return () => {
             cancelled = true;
@@ -230,28 +204,19 @@ export default function AdminDashboard() {
 
     }, [token, refreshCount]);
 
-
     // -------------------- ANALYTICS --------------------
 
     const dashboard = useMemo(() => {
 
         const now = new Date();
 
+        const completedOrders = orders.filter(isRevenueOrder);
 
-        // Completed orders
-        const completedOrders = orders.filter(
-            order => normalizeStatus(order.status) === "completed"
-        );
-
-
-        // Revenue
         const totalRevenue = completedOrders.reduce(
             (sum, order) => sum + (Number(order.total) || 0),
             0
         );
 
-
-        // Units sold
         const totalUnitsSold = completedOrders.reduce(
             (sum, order) => {
 
@@ -268,29 +233,23 @@ export default function AdminDashboard() {
             0
         );
 
-
         const completedCount = completedOrders.length;
 
         const averageOrderValue = completedCount > 0
             ? totalRevenue / completedCount
             : 0;
 
-
         const completionRate = orders.length > 0
             ? (completedCount / orders.length) * 100
             : 0;
 
-
-        // Product visibility
         const visibleProducts = products.filter(
             product =>
                 product.isVisible === true ||
                 product.isVisible === "true"
         ).length;
 
-
         const hiddenProducts = products.length - visibleProducts;
-
 
         // ---------------- DATE FILTER ----------------
 
@@ -298,11 +257,9 @@ export default function AdminDashboard() {
             ? null
             : Number(dateRange);
 
-
         const startDate = days
             ? new Date(now.getTime() - days * 86400000)
             : null;
-
 
         const filteredCompletedOrders = completedOrders.filter(order => {
 
@@ -314,15 +271,12 @@ export default function AdminDashboard() {
 
         });
 
-
         // ---------------- REVENUE TREND ----------------
 
         const trendMap = new Map();
 
-
         if (days === 7 || days === 30) {
 
-            // Daily chart
             for (let i = days - 1; i >= 0; i--) {
 
                 const date = new Date();
@@ -342,7 +296,6 @@ export default function AdminDashboard() {
 
             }
 
-
             filteredCompletedOrders.forEach(order => {
 
                 const date = getOrderDate(order);
@@ -352,23 +305,19 @@ export default function AdminDashboard() {
                 const key = getLocalDateKey(date);
 
                 if (trendMap.has(key)) {
-
                     trendMap.get(key).revenue +=
                         Number(order.total) || 0;
-
                 }
 
             });
 
         } else {
 
-            // Monthly chart
             const monthsToShow = days === 90 ? 3 : 12;
 
             const monthCount = days === null
                 ? 0
                 : monthsToShow;
-
 
             filteredCompletedOrders.forEach(order => {
 
@@ -394,7 +343,6 @@ export default function AdminDashboard() {
                     Number(order.total) || 0;
 
             });
-
 
             if (days !== null) {
 
@@ -433,11 +381,7 @@ export default function AdminDashboard() {
 
         }
 
-
-        const revenueTrend = Array.from(
-            trendMap.values()
-        );
-
+        const revenueTrend = Array.from(trendMap.values());
 
         // ---------------- ORDER STATUS ----------------
 
@@ -451,7 +395,6 @@ export default function AdminDashboard() {
 
         });
 
-
         const statusData = Object.entries(statusMap).map(
             ([status, count]) => ({
                 status,
@@ -462,25 +405,20 @@ export default function AdminDashboard() {
             })
         );
 
-
         // ---------------- PRODUCT LOOKUP ----------------
 
         const productLookup = new Map();
 
         products.forEach(product => {
-
             productLookup.set(
                 String(product.productId),
                 product
             );
-
         });
-
 
         // ---------------- BEST SELLING PRODUCTS ----------------
 
         const productSalesMap = new Map();
-
 
         completedOrders.forEach(order => {
 
@@ -488,13 +426,11 @@ export default function AdminDashboard() {
                 ? order.items
                 : [];
 
-
             items.forEach(item => {
 
                 const id = String(
                     item.productId || item.name || "unknown"
                 );
-
 
                 const existing = productSalesMap.get(id) || {
                     productId: item.productId,
@@ -504,19 +440,16 @@ export default function AdminDashboard() {
                     image: item.image || ""
                 };
 
-
                 existing.quantity += getQuantity(item);
 
                 existing.revenue +=
                     getPrice(item) * getQuantity(item);
-
 
                 productSalesMap.set(id, existing);
 
             });
 
         });
-
 
         const allProductSales = Array.from(
             productSalesMap.values()
@@ -534,16 +467,13 @@ export default function AdminDashboard() {
 
         });
 
-
         const bestSellingProducts = [...allProductSales]
             .sort((a, b) => b.quantity - a.quantity)
             .slice(0, 5);
 
-
         // ---------------- CATEGORY SALES ----------------
 
         const categoryMap = new Map();
-
 
         allProductSales.forEach(item => {
 
@@ -555,7 +485,6 @@ export default function AdminDashboard() {
                 revenue: 0
             };
 
-
             existing.quantity += item.quantity;
             existing.revenue += item.revenue;
 
@@ -563,11 +492,9 @@ export default function AdminDashboard() {
 
         });
 
-
         const categorySales = Array.from(
             categoryMap.values()
         ).sort((a, b) => b.revenue - a.revenue);
-
 
         // ---------------- RECENT ORDERS ----------------
 
@@ -581,7 +508,6 @@ export default function AdminDashboard() {
 
             })
             .slice(0, 6);
-
 
         return {
             totalRevenue,
@@ -601,54 +527,26 @@ export default function AdminDashboard() {
 
     }, [orders, products, dateRange]);
 
-
     const maxRevenue = Math.max(
         1,
         ...dashboard.revenueTrend.map(item => item.revenue)
     );
-
 
     const maxCategoryRevenue = Math.max(
         1,
         ...dashboard.categorySales.map(item => item.revenue)
     );
 
-
     // -------------------- NAVIGATION --------------------
 
     const navigation = [
-        {
-            label: "Overview",
-            id: "overview",
-            icon: <FiHome />
-        },
-        {
-            label: "Revenue",
-            id: "revenue",
-            icon: <FiDollarSign />
-        },
-        {
-            label: "Orders",
-            id: "order-analytics",
-            icon: <FiShoppingBag />
-        },
-        {
-            label: "Products",
-            id: "products",
-            icon: <FiPackage />
-        },
-        {
-            label: "Categories",
-            id: "categories",
-            icon: <FiLayers />
-        },
-        {
-            label: "Recent Orders",
-            id: "recent-orders",
-            icon: <FiClock />
-        }
+        { label: "Overview", id: "overview", icon: <FiHome /> },
+        { label: "Revenue", id: "revenue", icon: <FiDollarSign /> },
+        { label: "Orders", id: "order-analytics", icon: <FiShoppingBag /> },
+        { label: "Products", id: "products", icon: <FiPackage /> },
+        { label: "Categories", id: "categories", icon: <FiLayers /> },
+        { label: "Recent Orders", id: "recent-orders", icon: <FiClock /> }
     ];
-
 
     const scrollToSection = (id) => {
 
@@ -661,14 +559,12 @@ export default function AdminDashboard() {
 
     };
 
-
     // -------------------- LOADING --------------------
 
     if (loading) {
 
         return (
-
-            <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#F1F7FA]">
+            <div className="w-full min-h-[60vh] flex flex-col items-center justify-center bg-[#F1F7FA]">
 
                 <div className="w-10 h-10 border-4 border-sky-200 border-t-sky-600 rounded-full animate-spin" />
 
@@ -677,23 +573,24 @@ export default function AdminDashboard() {
                 </p>
 
             </div>
-
         );
 
     }
-
 
     // -------------------- MAIN UI --------------------
 
     return (
 
-        <div className="min-h-screen bg-[#F1F7FA] text-slate-800">
+        // IMPORTANT: min-h-0 and overflow-y-visible allow the parent
+        // page to expand naturally instead of trapping dashboard scrolling.
+
+        <div className="w-full min-h-screen h-auto overflow-visible bg-[#F1F7FA] text-slate-800">
 
             {/* HEADER */}
 
             <div
                 id="overview"
-                className="px-4 md:px-6 pt-5 pb-4"
+                className="px-4 md:px-6 pt-5 pb-4 scroll-mt-16"
             >
 
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -714,7 +611,6 @@ export default function AdminDashboard() {
 
                     </div>
 
-
                     <div className="flex flex-wrap items-center gap-2">
 
                         <Link
@@ -725,7 +621,6 @@ export default function AdminDashboard() {
                             Orders
                         </Link>
 
-
                         <Link
                             to="/admin/products"
                             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold hover:bg-slate-50"
@@ -733,7 +628,6 @@ export default function AdminDashboard() {
                             <FiPackage />
                             Products
                         </Link>
-
 
                         <button
                             onClick={() => setRefreshCount(value => value + 1)}
@@ -748,7 +642,6 @@ export default function AdminDashboard() {
                 </div>
 
             </div>
-
 
             {/* STICKY NAVIGATION */}
 
@@ -783,7 +676,6 @@ export default function AdminDashboard() {
 
                     </div>
 
-
                     {/* MOBILE NAVIGATION */}
 
                     <div className="md:hidden">
@@ -801,7 +693,6 @@ export default function AdminDashboard() {
                             {mobileMenuOpen ? <FiX /> : <FiMenu />}
 
                         </button>
-
 
                         {mobileMenuOpen && (
 
@@ -830,25 +721,21 @@ export default function AdminDashboard() {
 
             </div>
 
+            {/* MAIN CONTENT */}
 
-            <main className="px-3 md:px-6 py-4 space-y-5">
+            <main className="w-full px-3 md:px-6 py-4 space-y-5">
 
                 {/* ERROR */}
 
                 {error && (
-
                     <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
                         {error}
                     </div>
-
                 )}
-
 
                 {/* MAIN STATISTICS */}
 
                 <section className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-
-                    {/* REVENUE */}
 
                     <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
 
@@ -873,13 +760,10 @@ export default function AdminDashboard() {
                         </h2>
 
                         <p className="text-[10px] text-slate-400 mt-1">
-                            Completed orders only
+                            Delivered and completed orders
                         </p>
 
                     </div>
-
-
-                    {/* ORDERS */}
 
                     <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
 
@@ -901,9 +785,6 @@ export default function AdminDashboard() {
 
                     </div>
 
-
-                    {/* PRODUCTS */}
-
                     <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
 
                         <div className="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">
@@ -924,9 +805,6 @@ export default function AdminDashboard() {
 
                     </div>
 
-
-                    {/* UNITS SOLD */}
-
                     <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
 
                         <div className="w-9 h-9 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center">
@@ -942,35 +820,30 @@ export default function AdminDashboard() {
                         </h2>
 
                         <p className="text-[10px] text-slate-400 mt-1">
-                            Completed orders only
+                            Delivered and completed orders
                         </p>
 
                     </div>
 
                 </section>
 
-
                 {/* SECONDARY STATISTICS */}
 
                 <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
                     <div className="bg-white rounded-xl border border-slate-200 p-4">
-
                         <p className="text-xs text-slate-500">
                             Average Order Value
                         </p>
-
                         <h3 className="text-lg font-bold mt-1">
                             {formatCurrency(dashboard.averageOrderValue)}
                         </h3>
-
                     </div>
-
 
                     <div className="bg-white rounded-xl border border-slate-200 p-4">
 
                         <p className="text-xs text-slate-500">
-                            Completion Rate
+                            Fulfillment Rate
                         </p>
 
                         <h3 className="text-lg font-bold mt-1">
@@ -978,33 +851,26 @@ export default function AdminDashboard() {
                         </h3>
 
                         <div className="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
-
                             <div
                                 className="h-full bg-emerald-500 rounded-full"
                                 style={{
                                     width: `${Math.min(dashboard.completionRate, 100)}%`
                                 }}
                             />
-
                         </div>
 
                     </div>
 
-
                     <div className="bg-white rounded-xl border border-slate-200 p-4">
-
                         <p className="text-xs text-slate-500">
-                            Completed Orders
+                            Delivered / Completed Orders
                         </p>
-
                         <h3 className="text-lg font-bold mt-1">
                             {formatNumber(dashboard.completedCount)}
                         </h3>
-
                     </div>
 
                 </section>
-
 
                 {/* REVENUE SECTION */}
 
@@ -1016,18 +882,15 @@ export default function AdminDashboard() {
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
 
                         <div>
-
                             <h2 className="font-bold text-lg flex items-center gap-2">
                                 <FiBarChart2 className="text-sky-600" />
                                 Revenue Analytics
                             </h2>
 
                             <p className="text-xs text-slate-500 mt-1">
-                                Revenue from completed orders
+                                Revenue from delivered and completed orders
                             </p>
-
                         </div>
-
 
                         <select
                             value={dateRange}
@@ -1042,7 +905,6 @@ export default function AdminDashboard() {
                         </select>
 
                     </div>
-
 
                     {dashboard.revenueTrend.length > 0 ? (
 
@@ -1080,7 +942,6 @@ export default function AdminDashboard() {
 
                                         </div>
 
-
                                         <span className="text-[9px] sm:text-xs text-slate-500 mt-2 truncate w-full text-center">
                                             {item.label}
                                         </span>
@@ -1101,9 +962,7 @@ export default function AdminDashboard() {
 
                     )}
 
-
                     <div className="flex justify-between items-center mt-3">
-
                         <span className="text-xs text-slate-500">
                             Selected period revenue
                         </span>
@@ -1116,11 +975,9 @@ export default function AdminDashboard() {
                                 )
                             )}
                         </span>
-
                     </div>
 
                 </section>
-
 
                 {/* ORDER ANALYTICS */}
 
@@ -1128,8 +985,6 @@ export default function AdminDashboard() {
                     id="order-analytics"
                     className="scroll-mt-16 grid grid-cols-1 xl:grid-cols-2 gap-4"
                 >
-
-                    {/* ORDER STATUS */}
 
                     <div className="bg-white border border-slate-200 rounded-xl p-4">
 
@@ -1140,7 +995,6 @@ export default function AdminDashboard() {
                         <p className="text-xs text-slate-500 mt-1 mb-5">
                             Distribution of all orders
                         </p>
-
 
                         {dashboard.statusData.length > 0 ? (
 
@@ -1159,33 +1013,26 @@ export default function AdminDashboard() {
 
                                     const color = colors[item.status] || "bg-slate-500";
 
-
                                     return (
 
                                         <div key={item.status}>
 
                                             <div className="flex justify-between text-sm mb-1.5">
-
                                                 <span className="capitalize font-medium text-slate-700">
                                                     {item.status}
                                                 </span>
-
                                                 <span className="font-bold">
                                                     {item.count}
                                                 </span>
-
                                             </div>
 
-
                                             <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-
                                                 <div
                                                     className={`h-full rounded-full ${color}`}
                                                     style={{
                                                         width: `${item.percentage}%`
                                                     }}
                                                 />
-
                                             </div>
 
                                         </div>
@@ -1197,17 +1044,12 @@ export default function AdminDashboard() {
                             </div>
 
                         ) : (
-
                             <div className="py-12 text-center text-slate-400 text-sm">
                                 No orders available.
                             </div>
-
                         )}
 
                     </div>
-
-
-                    {/* ORDER SUMMARY */}
 
                     <div className="bg-white border border-slate-200 rounded-xl p-4">
 
@@ -1219,62 +1061,45 @@ export default function AdminDashboard() {
                             Overall order performance
                         </p>
 
-
                         <div className="grid grid-cols-2 gap-3">
 
                             <div className="bg-[#F1F7FA] rounded-lg p-3">
-
                                 <p className="text-xs text-slate-500">
                                     Total orders
                                 </p>
-
                                 <h3 className="text-xl font-bold mt-1">
                                     {formatNumber(dashboard.totalOrders)}
                                 </h3>
-
                             </div>
 
-
                             <div className="bg-emerald-50 rounded-lg p-3">
-
                                 <p className="text-xs text-emerald-700">
-                                    Completed
+                                    Delivered / Completed
                                 </p>
-
                                 <h3 className="text-xl font-bold text-emerald-800 mt-1">
                                     {formatNumber(dashboard.completedCount)}
                                 </h3>
-
                             </div>
 
-
                             <div className="bg-blue-50 rounded-lg p-3">
-
                                 <p className="text-xs text-blue-700">
                                     Average value
                                 </p>
-
                                 <h3 className="text-lg font-bold text-blue-800 mt-1">
                                     {formatCurrency(dashboard.averageOrderValue)}
                                 </h3>
-
                             </div>
 
-
                             <div className="bg-purple-50 rounded-lg p-3">
-
                                 <p className="text-xs text-purple-700">
-                                    Completion rate
+                                    Fulfillment rate
                                 </p>
-
                                 <h3 className="text-xl font-bold text-purple-800 mt-1">
                                     {dashboard.completionRate.toFixed(1)}%
                                 </h3>
-
                             </div>
 
                         </div>
-
 
                         <Link
                             to="/admin"
@@ -1288,7 +1113,6 @@ export default function AdminDashboard() {
 
                 </section>
 
-
                 {/* PRODUCT ANALYTICS */}
 
                 <section
@@ -1296,28 +1120,22 @@ export default function AdminDashboard() {
                     className="scroll-mt-16 grid grid-cols-1 xl:grid-cols-2 gap-4"
                 >
 
-                    {/* BEST SELLERS */}
-
                     <div className="bg-white border border-slate-200 rounded-xl p-4">
 
                         <div className="flex items-center justify-between mb-4">
 
                             <div>
-
                                 <h2 className="font-bold text-lg">
                                     Best Selling Products
                                 </h2>
-
                                 <p className="text-xs text-slate-500 mt-1">
                                     Ranked by units sold
                                 </p>
-
                             </div>
 
                             <FiTrendingUp className="text-xl text-sky-600" />
 
                         </div>
-
 
                         {dashboard.bestSellingProducts.length > 0 ? (
 
@@ -1334,49 +1152,36 @@ export default function AdminDashboard() {
                                             {index + 1}
                                         </div>
 
-
                                         <div className="w-12 h-12 rounded-lg bg-slate-100 flex-shrink-0 overflow-hidden flex items-center justify-center">
 
                                             {product.image ? (
-
                                                 <img
                                                     src={product.image}
                                                     alt={product.name}
                                                     className="w-full h-full object-contain"
                                                 />
-
                                             ) : (
-
                                                 <FiPackage className="text-xl text-slate-400" />
-
                                             )}
 
                                         </div>
 
-
                                         <div className="flex-1 min-w-0">
-
                                             <p className="font-semibold text-sm truncate">
                                                 {product.name}
                                             </p>
-
                                             <p className="text-xs text-slate-500 mt-1">
                                                 {product.category}
                                             </p>
-
                                         </div>
 
-
                                         <div className="text-right">
-
                                             <p className="font-bold text-sm">
                                                 {formatNumber(product.quantity)}
                                             </p>
-
                                             <p className="text-[10px] text-slate-500">
                                                 Sold
                                             </p>
-
                                         </div>
 
                                     </div>
@@ -1386,17 +1191,12 @@ export default function AdminDashboard() {
                             </div>
 
                         ) : (
-
                             <div className="py-12 text-center text-sm text-slate-400">
-                                No completed product sales available.
+                                No delivered or completed product sales available.
                             </div>
-
                         )}
 
                     </div>
-
-
-                    {/* INVENTORY */}
 
                     <div className="bg-white border border-slate-200 rounded-xl p-4">
 
@@ -1408,41 +1208,31 @@ export default function AdminDashboard() {
                             Current product visibility
                         </p>
 
-
                         <div className="grid grid-cols-2 gap-3">
 
                             <div className="rounded-lg bg-emerald-50 p-4">
-
                                 <p className="text-xs text-emerald-700">
                                     Visible products
                                 </p>
-
                                 <h3 className="text-2xl font-bold text-emerald-800 mt-2">
                                     {formatNumber(dashboard.visibleProducts)}
                                 </h3>
-
                             </div>
 
-
                             <div className="rounded-lg bg-slate-100 p-4">
-
                                 <p className="text-xs text-slate-600">
                                     Hidden products
                                 </p>
-
                                 <h3 className="text-2xl font-bold text-slate-800 mt-2">
                                     {formatNumber(dashboard.hiddenProducts)}
                                 </h3>
-
                             </div>
 
                         </div>
 
-
                         <div className="mt-5">
 
                             <div className="flex justify-between text-xs mb-2">
-
                                 <span className="text-slate-500">
                                     Product visibility
                                 </span>
@@ -1452,12 +1242,9 @@ export default function AdminDashboard() {
                                         ? ((dashboard.visibleProducts / products.length) * 100).toFixed(1)
                                         : "0.0"}%
                                 </span>
-
                             </div>
 
-
                             <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
-
                                 <div
                                     className="h-full bg-emerald-500"
                                     style={{
@@ -1466,11 +1253,9 @@ export default function AdminDashboard() {
                                             : 0}%`
                                     }}
                                 />
-
                             </div>
 
                         </div>
-
 
                         <Link
                             to="/admin/products"
@@ -1484,7 +1269,6 @@ export default function AdminDashboard() {
 
                 </section>
 
-
                 {/* CATEGORY ANALYTICS */}
 
                 <section
@@ -1497,9 +1281,8 @@ export default function AdminDashboard() {
                     </h2>
 
                     <p className="text-xs text-slate-500 mt-1 mb-5">
-                        Revenue generated by each product category
+                        Revenue generated by delivered and completed orders
                     </p>
-
 
                     {dashboard.categorySales.length > 0 ? (
 
@@ -1510,29 +1293,22 @@ export default function AdminDashboard() {
                                 <div key={item.category}>
 
                                     <div className="flex justify-between gap-3 mb-1.5">
-
                                         <span className="text-sm font-medium text-slate-700">
                                             {item.category}
                                         </span>
-
                                         <span className="text-sm font-bold text-slate-800">
                                             {formatCurrency(item.revenue)}
                                         </span>
-
                                     </div>
 
-
                                     <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-
                                         <div
                                             className="h-full rounded-full bg-sky-500"
                                             style={{
                                                 width: `${(item.revenue / maxCategoryRevenue) * 100}%`
                                             }}
                                         />
-
                                     </div>
-
 
                                     <p className="text-[10px] text-slate-400 mt-1">
                                         {formatNumber(item.quantity)} units sold
@@ -1545,15 +1321,12 @@ export default function AdminDashboard() {
                         </div>
 
                     ) : (
-
                         <div className="py-12 text-center text-sm text-slate-400">
                             No category sales available.
                         </div>
-
                     )}
 
                 </section>
-
 
                 {/* RECENT ORDERS */}
 
@@ -1565,17 +1338,13 @@ export default function AdminDashboard() {
                     <div className="p-4 flex items-center justify-between gap-3">
 
                         <div>
-
                             <h2 className="font-bold text-lg">
                                 Recent Orders
                             </h2>
-
                             <p className="text-xs text-slate-500 mt-1">
                                 Latest customer orders
                             </p>
-
                         </div>
-
 
                         <Link
                             to="/admin"
@@ -1587,7 +1356,6 @@ export default function AdminDashboard() {
 
                     </div>
 
-
                     {dashboard.recentOrders.length > 0 ? (
 
                         <div className="overflow-x-auto">
@@ -1595,19 +1363,14 @@ export default function AdminDashboard() {
                             <table className="w-full text-left">
 
                                 <thead className="bg-[#F1F7FA] text-[10px] uppercase tracking-wider text-slate-500">
-
                                     <tr>
-
                                         <th className="px-4 py-3">Order ID</th>
                                         <th className="px-4 py-3">Customer</th>
                                         <th className="px-4 py-3">Date</th>
                                         <th className="px-4 py-3">Amount</th>
                                         <th className="px-4 py-3">Status</th>
-
                                     </tr>
-
                                 </thead>
-
 
                                 <tbody className="divide-y divide-slate-100">
 
@@ -1624,7 +1387,6 @@ export default function AdminDashboard() {
                                             delivered: "bg-teal-100 text-teal-700"
                                         };
 
-
                                         return (
 
                                             <tr
@@ -1636,39 +1398,30 @@ export default function AdminDashboard() {
                                                     {order.orderId || "N/A"}
                                                 </td>
 
-
                                                 <td className="px-4 py-3">
-
                                                     <p className="text-sm font-medium whitespace-nowrap">
                                                         {order.firstName} {order.lastName}
                                                     </p>
-
                                                     <p className="text-[10px] text-slate-400">
                                                         {order.email}
                                                     </p>
-
                                                 </td>
-
 
                                                 <td className="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">
                                                     {getOrderDate(order)?.toLocaleDateString("en-LK") || "N/A"}
                                                 </td>
 
-
                                                 <td className="px-4 py-3 text-sm font-semibold whitespace-nowrap">
                                                     {formatCurrency(order.total)}
                                                 </td>
 
-
                                                 <td className="px-4 py-3">
-
                                                     <span className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold capitalize whitespace-nowrap ${
                                                         statusColors[status] ||
                                                         "bg-slate-100 text-slate-600"
                                                     }`}>
                                                         {status}
                                                     </span>
-
                                                 </td>
 
                                             </tr>
@@ -1684,28 +1437,18 @@ export default function AdminDashboard() {
                         </div>
 
                     ) : (
-
                         <div className="py-12 text-center text-sm text-slate-400">
                             No recent orders found.
                         </div>
-
                     )}
 
                 </section>
 
-
                 {/* FOOTER */}
 
                 <footer className="flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-400 py-2">
-
-                    <p>
-                        i-Computers Admin Dashboard
-                    </p>
-
-                    <p>
-                        Analytics calculated from available store data
-                    </p>
-
+                    <p>i-Computers Admin Dashboard</p>
+                    <p>Analytics calculated from available store data</p>
                 </footer>
 
             </main>
