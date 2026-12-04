@@ -1,18 +1,18 @@
 import { Route, Routes } from "react-router-dom";
 import Test from "./components/test"
 import AdminPage from "./pages/admin"
-import HomePage from "./pages/home";
 import LoginPage from "./pages/login";
 import { Toaster } from "react-hot-toast";
 import LoadingAnimation from "./components/loadingAnimation";
 import RegisterPage from "./pages/registerPage";
 import FrogotPassword from "./pages/frogotPassword";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import HomePage from "./pages/home";
 
 //556006498249-l43hfpvm3la3p84ec17fsn7nltf5f8sh.apps.googleusercontent.com
 
 export default function App() {
-  
+
 
   return (
     <GoogleOAuthProvider clientId="556006498249-l43hfpvm3la3p84ec17fsn7nltf5f8sh.apps.googleusercontent.com">
@@ -26,10 +26,12 @@ export default function App() {
         <Route path="/frogot-passwod" element={<FrogotPassword/>}/>      
         <Route path="/test" element={<Test/>}/>
         <Route path="/LoadingAnimation" element={<LoadingAnimation/>}/>
+      
       </Routes>
     </div>
-
     </GoogleOAuthProvider>
+
+    
   
   );
 }

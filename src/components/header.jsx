@@ -1,13 +1,41 @@
+
 import { LuUsers, LuShoppingCart, LuPanelLeftClose } from "react-icons/lu";
 import { Link, NavLink } from "react-router-dom";
 import UserData from "./userData";
-import DeleteModel from "./deleteModel";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function Header() {
 
     const [isOpen, setIsOpen] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(false);
+
+    // Check logged-in user's role
+    useEffect(() => {
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            setIsAdmin(false);
+            return;
+        }
+
+        axios.get(import.meta.env.VITE_API_URL + "/users/profile", {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+        .then((response) => {
+            setIsAdmin(response.data.role === "admin");
+        })
+        .catch((error) => {
+            console.error("Failed to fetch user profile:", error);
+            setIsAdmin(false);
+        });
+
+    }, []);
+
 
     const navLinkClass = ({ isActive }) =>
         `relative px-3 py-2 text-[15px] font-semibold transition-all duration-200
@@ -24,6 +52,12 @@ export default function Header() {
                 : "after:w-0 hover:after:w-[calc(100%-24px)]"
         }`;
 
+
+    // Mobile navigation link style
+    const mobileLinkClass =
+        "rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30";
+
+
     return (
 
         <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-accent shadow-sm backdrop-blur-md">
@@ -34,6 +68,7 @@ export default function Header() {
                 color="black"
                 className="absolute top-5 left-2 -translate-y-1/2 lg:hidden cursor-pointer text-xl"
             />
+
 
             <div className="mx-auto flex h-[85px] max-w-[1600px] items-center justify-between px-6 lg:px-10">
 
@@ -64,7 +99,7 @@ export default function Header() {
                 </Link>
 
 
-                {/* Navigation */}
+                {/* Desktop Navigation */}
                 <nav className="hidden items-center gap-3 lg:flex">
 
                     <NavLink to="/" end className={navLinkClass}>
@@ -82,6 +117,15 @@ export default function Header() {
                     <NavLink to="/contact" className={navLinkClass}>
                         Contact
                     </NavLink>
+
+
+                    {/* Admin link - Only visible to admin users */}
+                    {isAdmin && (
+                        <NavLink to="/admin" className={navLinkClass}>
+                            Admin
+                        </NavLink>
+                    )}
+
 
                     <NavLink
                         to="/cart"
@@ -103,14 +147,8 @@ export default function Header() {
                 {/* Right Side Actions */}
                 <div className="flex shrink-0 items-center gap-3 sm:gap-5">
 
-                    {/* Admin */}
-                    <Link
-                        to="/admin"
-                        className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 sm:flex"
-                    >
-                        <LuUsers size={18} />
-                        <span>Admin</span>
-                    </Link>
+                
+
 
                     {/* User Profile */}
                     <div className="flex items-center">
@@ -173,58 +211,78 @@ export default function Header() {
 
 
                         {/* Mobile Navigation */}
-                        <div className="flex flex-col bg-primary gap-1 px-4 py-5 m-1">
+                        <div className="relative m-1 flex flex-1 flex-col gap-1 overflow-y-auto bg-primary px-4 py-5">
 
-                            <a
-                                href="/"
-                                className=" rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+                            <Link
+                                to="/"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 Home
-                            </a>
+                            </Link>
 
-                            <a
-                                href="/product"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                            <Link
+                                to="/product"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 Products
-                            </a>
+                            </Link>
 
-                            <a
-                                href="/about"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                            <Link
+                                to="/about"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 About
-                            </a>
+                            </Link>
 
-                            <a
-                                href="/contact"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                            <Link
+                                to="/contact"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 Contact
-                            </a>
+                            </Link>
 
-                            <a
-                                href="/cart"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                        
+
+
+                            <Link
+                                to="/cart"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 Cart
-                            </a>
+                            </Link>
 
-                            <a
-                                href="/login"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                            <Link
+                                to="/login"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
-                                Log out
-                            </a>
+                                Login
+                            </Link>
 
-                            <a
-                                href="/register"
-                                className="rounded-lg px-4 py-3 text-lg font-semibold text-secondary hover:bg-secondary/30"
+
+                            <Link
+                                to="/register"
+                                onClick={() => setIsOpen(false)}
+                                className={mobileLinkClass}
                             >
                                 Register
-                            </a>
+                            </Link>
 
-                            <div className="left-0  text-lg text-secondary hover:bg-secondary/30 absolute bottom-1 h-15 w-75 bg-accent "><UserData /></div>
+
+                            {/* User Profile */}
+                            <div className="mt-auto flex min-h-[70px] items-center justify-center bg-accent px-2">
+                                <UserData />
+                            </div>
 
                         </div>
 

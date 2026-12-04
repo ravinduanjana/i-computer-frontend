@@ -96,6 +96,10 @@ export default function AdminAddProductsPage(){
                 }
             }
 
+            async function close(){
+                window.location.href ="/admin/products"
+            }
+
     return(                                                                            //hide scrool track eken wenne tack eka ain wela thumb eka witrk ituru weno scrool bar eke, mekata adala anith code tika index.css file eke e code wlin scrool bar eka design krnna puluwan.
         <div className="w-full max-h-full flex flex-wrap items-start overflow-y-scroll hide-scroll-track"> {/* overflow-scroll magin alut div ekak demmama eka page eken pitatata yanawanam eka nawthala scrool krla blanna puluwan wenna hadai ,flex-wrap can use diga wedi nam pahalata yano col ha row wlt wda wenas, ida madi unoth ilga line ekat yano */}
             {/* max-h-full mean adala div eke usata yanna puluwan ita eha yanna be next row ekata eno */}
@@ -189,7 +193,7 @@ export default function AdminAddProductsPage(){
                 </div>
 
                 <div className="w-full h-[80px] bg-white sticky bottom-0  rounded-b-2xl flex justify-end items-center p-4 gap-4">
-                    <button className="bg-accent text-white font-bold px-6 py-3 rounded-[10px] hover:bg-secondary">cancel</button>
+                    <button onClick={close} className="bg-accent text-white font-bold px-6 py-3 rounded-[10px] hover:bg-secondary">cancel</button>
                     <button onClick={handleAddProduct} className="bg-accent text-white font-bold px-6 py-3 rounded-[10px] hover:bg-secondary">Add product</button>
                     <button></button>
 
